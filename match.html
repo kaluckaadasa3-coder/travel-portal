@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<title>Подбор направлений по предпочтениям</title>
+<meta name="description" content="Пошаговый опросник: характеристики, бюджет, месяц и погода. Результат с процентом совпадения.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page">
+<a class="skip-link" href="#main">К основному содержимому</a>
+<header class="header">
+  <div class="page__container header__inner">
+    <a class="header__logo" href="index.html">Портал подбора направлений</a>
+    <nav class="header__nav" aria-label="Основная навигация">
+      <ul class="header__list">
+      <li><a class="header__link" href="index.html">Главная</a></li>
+      <li><a class="header__link header__link--current" href="match.html" aria-current="page">Подбор</a></li>
+      <li><a class="header__link" href="tours.html">Каталог</a></li>
+      <li><a class="header__link" href="map.html">Карта</a></li>
+      <li><a class="header__link" href="booking.html">Заявка</a></li>
+      <li><a class="header__link" href="favorites.html">Избранное <span class="header__fav" data-fav-count aria-label="в избранном">0</span></a></li>
+      <li><a class="header__link" href="about.html">О данных</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="page__main">
+<section class="hero hero--compact" aria-labelledby="hero-title">
+  <div class="page__container">
+    <h1 class="hero__title" id="hero-title">Подбор направлений по вашим предпочтениям</h1>
+    <p class="hero__lead">Ответьте на четыре вопроса: что важно в поездке, какой бюджет, в какой месяц вы едете и какая погода вам нравится. Портал сравнит ответы с оценками городов и покажет список с процентом совпадения.</p>
+    <p class="notice notice--demo">Это учебный демонстрационный портал. Туры, цены и бронирование в нем не предоставляются, заявки не отправляются и не сохраняются.</p>
+  </div>
+</section>
+<section class="section" aria-labelledby="form-title">
+  <div class="page__container">
+    <h2 class="section__title" id="form-title">Опросник</h2>
+    <p class="loader" id="loader" role="status">Загружаем данные…</p>
+<p class="notice notice--error" id="error" role="alert" hidden></p>
+    <p>Первый вопрос главный: отметьте характеристики, которые важны именно вам, и передвиньте ползунок на желаемый уровень от 0 до 5. Неотмеченные характеристики в расчёт не входят. Остальные три вопроса сужают список: бюджет, месяц поездки и желаемая погода в этом месяце. Все ответы обрабатываются в браузере и никуда не отправляются.</p>
+    <form class="form" id="match-form" novalidate>
+      <p id="step-label" aria-live="polite">Вопрос 1 из 4</p>
+      <fieldset class="form__step"><legend>1. Что для вас важно?</legend>
+        <p>Отметьте характеристики и выберите желаемый уровень от 0 до 5.</p>
+        <div id="chars" class="form__row"></div></fieldset>
+      <fieldset class="form__step" hidden><legend>2. Уровень бюджета</legend>
+        <div class="form__field"><label class="form__label" for="budget">Максимальный уровень бюджета направления</label>
+        <select class="form__input" id="budget"><option value="0">Любой</option><option value="1">Бюджетный</option><option value="2">Средний и ниже</option><option value="3">Высокий и ниже</option></select></div></fieldset>
+      <fieldset class="form__step" hidden><legend>3. Месяц поездки</legend>
+        <div class="form__field"><label class="form__label" for="month">Когда вы планируете ехать?</label>
+        <select class="form__input" id="month"><option value="">Любой месяц</option></select></div></fieldset>
+      <fieldset class="form__step" hidden><legend>4. Желаемая погода</legend>
+        <div class="form__field"><label class="form__label" for="weather">Средняя температура в выбранный месяц</label>
+        <select class="form__input" id="weather"></select></div>
+        <p>Фильтр по температуре работает, когда выбран месяц.</p></fieldset>
+      <div class="form__nav">
+        <button class="button" type="button" id="prev" hidden>Назад</button>
+        <button class="button button--primary" type="button" id="next">Далее</button>
+        <button class="button button--primary" type="submit" id="submit" hidden>Показать направления</button>
+      </div>
+    </form>
+  </div>
+</section>
+<section class="section section--alt" aria-labelledby="res-title" id="results-box">
+  <div class="page__container">
+    <h2 class="section__title" id="res-title">Подходящие направления</h2>
+    <p id="results-msg" role="status">Пройдите опросник, и здесь появится список.</p>
+    <div class="grid grid--cards" id="results"></div>
+  </div>
+</section>
+<section class="section" aria-labelledby="how-title">
+  <div class="page__container section__split">
+    <div>
+      <h2 class="section__title" id="how-title">Как считается совпадение</h2>
+      <p><strong>Совпадение (%) = 100 − средняя разница между желаемым уровнем и оценкой города, приведённая к шкале 0–5.</strong></p>
+      <p>Пример: вы хотите пляжи на уровне 5, а у города оценка 4; кухню на уровне 4, а оценка 5. Разницы равны 1 и 1, средняя разница — 1 из 5, то есть 20%. Совпадение равно 100 − 20 = 80%. Учитываются только отмеченные характеристики, а оценки «нет данных» пропускаются. Месяц поездки работает как фильтр: города, где средняя температура не подходит под выбранную погоду, в список не попадают.</p>
+      <button class="button" type="button" id="formula-btn">Показать расчёт в окне</button>
+    </div>
+    <img src="images/scheme-480.webp" srcset="images/scheme-480.webp 480w, images/scheme-960.webp 960w" sizes="(min-width:768px) 45vw, 100vw" width="480" height="320" alt="Схема расчёта процента совпадения" loading="lazy">
+  </div>
+</section>
+<section class="section section--alt" aria-labelledby="links-title">
+  <div class="page__container">
+    <h2 class="section__title" id="links-title">Что дальше</h2>
+    <p>Откройте <a href="tours.html">каталог направлений</a>, чтобы увидеть все города с фильтрами, посмотрите места на <a href="map.html">карте</a> или прочитайте на странице <a href="about.html">«О данных»</a>, откуда взяты оценки и чем они ограничены.</p>
+  </div>
+</section>
+<section class="section" aria-labelledby="cta-title">
+  <div class="page__container"><div class="cta">
+    <h2 id="cta-title">Нашли подходящий город?</h2>
+    <p>Откройте карточку направления, добавьте его в избранное и попробуйте оформить демонстрационную заявку.</p>
+    <div class="cta__actions"><a class="button button--primary" href="tours.html">Перейти в каталог</a><a class="button" href="booking.html">Демо-заявка</a></div>
+  </div></div>
+</section>
+</main>
+<footer class="footer">
+  <div class="page__container">
+    <p class="footer__text">Источник данных: набор <a href="https://www.kaggle.com/datasets/furkanima/worldwide-travel-cities-ratings-and-climate" target="_blank" rel="noopener">«Worldwide Travel Cities (Ratings and Climate)»</a>, автор furkanima, Kaggle. Условия использования набора указаны на его странице на Kaggle.</p>
+    <p class="footer__text">Учебный проект. Иллюстрации и источники изображений: <a href="about.html#credits">страница «О данных»</a>.</p>
+  </div>
+</footer>
+<script type="module" src="js/pages/match.js"></script>
+</body>
+</html>
