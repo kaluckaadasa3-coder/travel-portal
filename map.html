@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<title>Карта направлений</title>
+<meta name="description" content="Интерактивная карта направлений с метками по регионам.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body class="page">
+<a class="skip-link" href="#main">К основному содержимому</a>
+<header class="header">
+  <div class="page__container header__inner">
+    <a class="header__logo" href="index.html">Портал подбора направлений</a>
+    <nav class="header__nav" aria-label="Основная навигация">
+      <ul class="header__list">
+      <li><a class="header__link" href="index.html">Главная</a></li>
+      <li><a class="header__link" href="match.html">Подбор</a></li>
+      <li><a class="header__link" href="tours.html">Каталог</a></li>
+      <li><a class="header__link header__link--current" href="map.html" aria-current="page">Карта</a></li>
+      <li><a class="header__link" href="booking.html">Заявка</a></li>
+      <li><a class="header__link" href="favorites.html">Избранное <span class="header__fav" data-fav-count aria-label="в избранном">0</span></a></li>
+      <li><a class="header__link" href="about.html">О данных</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="page__main">
+<section class="hero hero--compact" aria-labelledby="hero-title">
+  <div class="page__container">
+    <h1 class="hero__title" id="hero-title">Карта направлений</h1>
+    <p class="hero__lead">Все города каталога на одной карте. Цвет метки показывает регион мира: Европа, Азия, Африка и другие. Нажмите на метку, и справа появятся основные характеристики направления. Так удобно оценить, какие города находятся рядом друг с другом и какие регионы представлены лучше всего.</p>
+    <h2 class="visually-hidden">Легенда карты</h2>
+    <ul class="map__legend" id="legend"></ul>
+  </div>
+</section>
+<section class="section" aria-labelledby="map-title">
+  <div class="page__container">
+    <h2 class="section__title" id="map-title">Метки направлений</h2>
+    <p class="loader" id="loader" role="status">Загружаем данные…</p>
+<p class="notice notice--error" id="error" role="alert" hidden></p>
+    <div class="map__layout">
+      <div id="map" class="map" role="region" aria-label="Карта направлений"></div>
+      <div>
+        <div class="form__field"><label class="form__label" for="city-picker">Список направлений (выбор с клавиатуры)</label><select class="form__input" id="city-picker"><option value="">Выберите город…</option></select></div>
+        <h3>Выбранное направление</h3>
+        <div id="panel" class="summary"><p>Нажмите на метку на карте.</p></div>
+        <p class="visually-hidden" id="panel-live" role="status"></p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section section--alt" aria-labelledby="read-title">
+  <div class="page__container section__split">
+    <div>
+      <h2 class="section__title" id="read-title">Как читать карту</h2>
+      <p>Каждая точка соответствует одному направлению, а её цвет — региону мира из легенды. Масштаб можно менять колесом мыши или кнопками, на телефоне — жестами. Названия городов появляются при наведении, а подробности — после нажатия на метку: справа открывается карточка с оценками и кратким описанием. Если вы работаете с клавиатуры или экранным диктором, пользуйтесь списком направлений под картой: выберите город, и та же карточка откроется без мыши. Карта не показывает расстояния перелёта, цены и визовые правила: для этого пользуйтесь официальными источниками. Основа карты принадлежит участникам OpenStreetMap, а координаты городов взяты из набора данных. Если карта не загрузилась, список всех направлений всегда доступен в каталоге.</p>
+    </div>
+    <img src="images/placeholder-nature-480.webp" srcset="images/placeholder-nature-480.webp 480w, images/placeholder-nature-960.webp 960w" sizes="(min-width:768px) 45vw, 100vw" width="480" height="320" alt="Иллюстрация-заглушка: горы и озеро" loading="lazy">
+  </div>
+</section>
+<section class="section" aria-labelledby="tips-title">
+  <div class="page__container">
+    <h2 class="section__title" id="tips-title">Подсказки по использованию</h2>
+    <ul>
+      <li>Нажмите «Карточка», чтобы открыть подробные оценки и график климата.</li>
+      <li>Кнопка «В избранное» сохраняет город в вашем браузере.</li>
+      <li>Для выбора по предпочтениям используйте страницу подбора.</li>
+    </ul>
+    <p>Карта помогает заметить, что многие привлекательные города расположены близко друг к другу: из одного региона удобно спланировать поездку сразу в несколько точек. Если метки перекрывают одна другую, увеличьте масштаб. Меток в Европе и Азии больше, чем в других регионах, — так отражается состав набора, а не реальная популярность направлений в мире.</p>
+  </div>
+</section>
+<section class="section" aria-labelledby="cta-title">
+  <div class="page__container"><div class="cta">
+    <h2 id="cta-title">Выберите город по предпочтениям</h2>
+    <p>Пройдите опросник и сравните результат с расположением городов на карте.</p>
+    <div class="cta__actions"><a class="button button--primary" href="match.html">Перейти к подбору</a><a class="button" href="tours.html">Каталог</a></div>
+  </div></div>
+</section>
+</main>
+<footer class="footer">
+  <div class="page__container">
+    <p class="footer__text">Источник данных: набор <a href="https://www.kaggle.com/datasets/furkanima/worldwide-travel-cities-ratings-and-climate" target="_blank" rel="noopener">«Worldwide Travel Cities (Ratings and Climate)»</a>, автор furkanima, Kaggle. Условия использования набора указаны на его странице на Kaggle.</p>
+    <p class="footer__text">Учебный проект. Иллюстрации и источники изображений: <a href="about.html#credits">страница «О данных»</a>.</p>
+  </div>
+</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+<script type="module" src="js/pages/map.js"></script>
+</body>
+</html>
