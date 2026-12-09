@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<title>О данных и проекте</title>
+<meta name="description" content="Источник данных, шаги очистки, ограничения набора, глоссарий и источники изображений.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "Worldwide Travel Cities (Ratings and Climate)",
+  "description": "Оценки характеристик, климат по месяцам, уровень бюджета и координаты городов мира; используется в учебном портале подбора направлений.",
+  "url": "https://www.kaggle.com/datasets/furkanima/worldwide-travel-cities-ratings-and-climate",
+  "creator": {"@type": "Person", "name": "furkanima"},
+  "isAccessibleForFree": true,
+  "keywords": ["travel", "cities", "ratings", "climate"]
+}
+</script>
+</head>
+<body class="page">
+<a class="skip-link" href="#main">К основному содержимому</a>
+<header class="header">
+  <div class="page__container header__inner">
+    <a class="header__logo" href="index.html">Портал подбора направлений</a>
+    <nav class="header__nav" aria-label="Основная навигация">
+      <ul class="header__list">
+      <li><a class="header__link" href="index.html">Главная</a></li>
+      <li><a class="header__link" href="match.html">Подбор</a></li>
+      <li><a class="header__link" href="tours.html">Каталог</a></li>
+      <li><a class="header__link" href="map.html">Карта</a></li>
+      <li><a class="header__link" href="booking.html">Заявка</a></li>
+      <li><a class="header__link" href="favorites.html">Избранное <span class="header__fav" data-fav-count aria-label="в избранном">0</span></a></li>
+      <li><a class="header__link header__link--current" href="about.html" aria-current="page">О данных</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="page__main">
+<section class="hero hero--compact" aria-labelledby="hero-title">
+  <div class="page__container">
+    <h1 class="hero__title" id="hero-title">О данных и проекте</h1>
+    <p class="hero__lead">Портал работает на открытых данных и не содержит ни одного реального предложения. Здесь описано, откуда взяты оценки, как данные очищались, чем они ограничены и какие термины используются на сайте.</p>
+    <p class="notice notice--demo" id="sample-warning" hidden>Сейчас в каталоге показаны учебные значения-заглушки, а не очищенный набор Kaggle. Замените файлы в папке data/ результатом скрипта scripts/prepare_data.py, и это сообщение исчезнет.</p>
+  </div>
+</section>
+<section class="section" aria-labelledby="source-title">
+  <div class="page__container">
+    <h2 class="section__title" id="source-title">Источник и версия набора</h2>
+    <p class="loader" id="loader" role="status">Загружаем данные…</p>
+<p class="notice notice--error" id="error" role="alert" hidden></p>
+    <p>Основа портала — открытый набор <a href="https://www.kaggle.com/datasets/furkanima/worldwide-travel-cities-ratings-and-climate" target="_blank" rel="noopener">«Worldwide Travel Cities (Ratings and Climate)»</a> автора furkanima, опубликованный на платформе Kaggle. Набор объединяет оценки характеристик городов мира, помесячный климат, уровень бюджета и координаты, которые используются в каталоге, на карте и в калькуляторе. Условия использования и лицензия приведены на странице набора; на этом портале данные используются исключительно в учебных целях и без коммерческой выгоды. Разметка Schema.org Dataset в коде этой страницы описывает источник. Мы не изменяем смысл исходных оценок: если показатель в наборе отсутствовал, на портале он остаётся пропуском и отображается как «нет данных», а не превращается в ноль.</p>
+    <ul id="dataset-facts"></ul>
+    <button class="button" type="button" data-modal="tpl-source">Источник и ограничения</button>
+    <template id="tpl-source" data-title="Источник и ограничения"><p>Данные взяты из открытого набора Kaggle (furkanima). В нём нет туров как товаров: нет операторов, цен, дат вылета и наличия мест. Оценки могут быть субъективными, поэтому портал подбирает направления, но не заменяет планирование поездки.</p></template>
+  </div>
+</section>
+<section class="section section--alt" aria-labelledby="prep-title">
+  <div class="page__container">
+    <h2 class="section__title" id="prep-title">Как готовили данные</h2>
+    <p>Исходный CSV занимает больше места, чем допустимо для репозитория, поэтому в проект попали только очищенные JSON-файлы, которые формируются скриптом <code>scripts/prepare_data.py</code>. Скрипт удаляет дубли и строки без названия или координат, разбирает климат по месяцам в список из двенадцати температур, приводит оценки к числам от 0 до 5 и оставляет пропуски как «нет данных», оценивает уровень бюджета по ориентировочной стоимости поездки, добавляет русские названия городов и стран и считает агрегаты по регионам: сколько направлений, какая средняя оценка и какие города лидируют по каждому типу отдыха. Каждый шаг очистки печатается в консоль, чтобы результат можно было проверить, а порядок действий подробно описан в README репозитория. Так из сырого набора получаются небольшие файлы data/destinations.json и data/regions.json, которые и загружает портал.</p>
+    <h3>Схема полей destinations.json</h3>
+    <div class="schema__wrap"><table class="schema__table"><thead><tr><th>Поле</th><th>Тип</th><th>Значение</th></tr></thead><tbody><tr><td>id</td><td>строка</td><td>Уникальный код направления для адреса страницы</td></tr><tr><td>name / nameRu</td><td>строка</td><td>Название города на языке набора и по-русски</td></tr><tr><td>country / countryRu</td><td>строка</td><td>Страна</td></tr><tr><td>region / regionRu</td><td>строка</td><td>Регион мира</td></tr><tr><td>lat, lng</td><td>число</td><td>Координаты для карты</td></tr><tr><td>ratings</td><td>объект</td><td>Оценки девяти характеристик (культура, приключения, природа, пляжи, ночная жизнь, кухня, оздоровление, городская среда, уединение) от 0 до 5 или null («нет данных»)</td></tr><tr><td>budget</td><td>число 1–3</td><td>Уровень бюджета (оценка по стоимости поездки)</td></tr><tr><td>daysMin, daysMax</td><td>число</td><td>Рекомендуемая продолжительность в днях</td></tr><tr><td>temps</td><td>массив из 12 чисел</td><td>Средняя температура по месяцам, °C</td></tr><tr><td>flight, hotelNight, activities</td><td>число</td><td>Учебные значения для демо-калькулятора, €</td></tr><tr><td>short</td><td>строка</td><td>Краткое описание</td></tr><tr><td>photo</td><td>строка или null</td><td>Путь к фотографии, если она добавлена</td></tr></tbody></table></div>
+  </div>
+</section>
+<section class="section" aria-labelledby="limits-title">
+  <div class="page__container section__split">
+    <div>
+      <h2 class="section__title" id="limits-title">Ограничения набора</h2>
+      <p>В наборе нет туров как товаров, цен, дат вылета, туроператоров и наличия мест, поэтому бронирование на портале только демонстрационное: форма показывает, как мог бы выглядеть расчёт, но ничего не отправляет и не сохраняет. Цены перелёта, проживания и активностей в калькуляторе — учебные условные значения для демонстрации расчёта, а не реальные тарифы. Уровень бюджета мы оцениваем по ориентировочной стоимости поездки, а рекомендуемая продолжительность взята из набора; оба показателя носят справочный характер. Оценки характеристик отражают общее впечатление о городе и могут быть субъективными: методика их получения на странице набора раскрыта не полностью, поэтому воспринимайте баллы как повод сравнить направления между собой, а не как точную меру качества. Данные о визах, безопасности, сезонности и стоимости билетов здесь не приводятся: проверяйте их на официальных сайтах и в актуальных источниках перед поездкой.</p>
+    </div>
+    <img src="images/scheme-480.webp" srcset="images/scheme-480.webp 480w, images/scheme-960.webp 960w" sizes="(min-width:768px) 45vw, 100vw" width="480" height="320" alt="Схема: данные, очистка, портал" loading="lazy">
+  </div>
+</section>
+<section class="section section--alt" aria-labelledby="gloss-title">
+  <div class="page__container">
+    <h2 class="section__title" id="gloss-title">Глоссарий</h2>
+    <dl class="glossary"><dt class="glossary__term">Направление</dt><dd class="glossary__def">Город или курортный район, который мы предлагаем сравнивать между собой. На этом портале слово «тур» означает поездку в целом, а не готовый продукт туроператора с фиксированной ценой, датой вылета и наличием мест. Направление описывается оценками девяти характеристик, климатом, бюджетом и координатами.</dd><dt class="glossary__term">Оценка характеристики</dt><dd class="glossary__def">Число от 0 до 5, которое показывает, насколько ярко в направлении выражена тема: культура, приключения, природа, пляжи, ночная жизнь, кухня, оздоровление, городская среда или уединение. Это профиль места, а не отзыв конкретного путешественника: ноль означает, что тема почти не выражена, а пять — что она стала главной особенностью города.</dd><dt class="glossary__term">Совпадение с предпочтениями</dt><dd class="glossary__def">Процент, показывающий, насколько оценки города близки к желаемым уровням пользователя. Он считается как 100 минус средняя разница между желаемым уровнем и фактической оценкой, приведённая к шкале от 0 до 5. Чем выше процент, тем меньше расхождение между тем, что вы ищете, и тем, что предлагает направление.</dd><dt class="glossary__term">Уровень бюджета</dt><dd class="glossary__def">Справочная категория направления: бюджетный, средний или высокий. Она показывает общий порядок затрат на месте — на проживание, питание и активности, но не является ценой и не заменяет расчёт реальной стоимости поездки. Это ориентир, который помогает отсеять заведомо неподходящие по деньгам варианты.</dd><dt class="glossary__term">Рекомендуемая продолжительность</dt><dd class="glossary__def">Диапазон дней, который в наборе указан как удобный для знакомства с направлением. Это совет по формату поездки, а не жёсткое условие предложения: вы вправе выбрать любое число ночей, если позволяют время и бюджет. Диапазон помогает сравнить, какие города логично посмотреть за короткий визит, а какие требуют более долгого пребывания.</dd><dt class="glossary__term">Климатическая норма</dt><dd class="glossary__def">Средняя температура воздуха по месяцам за многолетний период наблюдений. Она показывает типичную погоду сезона и помогает выбрать удачный месяц поездки, но не является прогнозом: в конкретный год температура может заметно отличаться от нормы, поэтому сверяйтесь с актуальными сводками перед вылетом.</dd><dt class="glossary__term">Средняя оценка</dt><dd class="glossary__def">Среднее арифметическое всех известных оценок характеристик направления. Пропуски в расчёт не входят, поэтому город с неполными данными сравнивается только по тем показателям, которые заполнены. Показатель удобен для быстрой сортировки списка, но не заменяет подробный профиль из девяти шкал.</dd><dt class="glossary__term">Учебные цены</dt><dd class="glossary__def">Условные значения стоимости перелёта, проживания и активностей, заданные для расчёта в демонстрационной форме. Они не связаны с реальными тарифами и нужны только для того, чтобы показать, как работает формула калькулятора. Итоговую сумму нельзя воспринимать как оценку реальной стоимости поездки.</dd><dt class="glossary__term">Избранное</dt><dd class="glossary__def">Личный список из не более десяти направлений, который хранится в браузере пользователя и не передаётся на сервер. Он помогает вернуться к понравившимся городам и сравнить их оценки в одной таблице. Если очистить данные сайта в браузере, список исчезнет, поэтому важные заметки лучше сохранять отдельно.</dd><dt class="glossary__term">Иллюстрация-заглушка</dt><dd class="glossary__def">Оформительское изображение, которое показывается вместо фотографии, пока для направления нет снимка из открытого источника. Заглушки нарисованы автором проекта и не изображают реальные места: их задача — поддержать оформление карточки, а не показать конкретный город.</dd></dl>
+  </div>
+</section>
+<section class="section" aria-labelledby="credits-title" id="credits">
+  <div class="page__container">
+    <h2 class="section__title" id="credits-title">Авторы, лицензии и источники изображений</h2>
+    <ul>
+      <li>Автор проекта: Калуцкая Дарья, группа 301, курсовая работа, 2026 год. Код проекта распространяется по лицензии MIT из файла LICENSE.</li>
+      <li>Данные: furkanima, Kaggle, <a href="https://www.kaggle.com/datasets/furkanima/worldwide-travel-cities-ratings-and-climate" target="_blank" rel="noopener">страница набора</a>; лицензию набора проверьте на его странице.</li>
+      <li>Карта: © участники <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, библиотека Leaflet; графики — Chart.js.</li>
+      <li>Иллюстрации-заглушки нарисованы автором проекта.</li>
+      <li>Фотографии направлений (12 шт.) взяты с Wikimedia Commons. Полный список файлов, авторов и лицензий приведён в файле <a href="CREDITS.md" target="_blank" rel="noopener">CREDITS.md</a>, а также ниже:
+        <ul>
+          <li>Крит — ISS Expedition 28 crew, «Island of Crete, Greece», Public domain, <a href="https://commons.wikimedia.org/wiki/File%3AIsland_of_Crete%2C_Greece.JPG" target="_blank" rel="noopener">страница файла</a>.</li>
+          <li>Ванкувер — Quintin Soloviev, «Skyline of Vancouver, Canada», CC BY 4.0, <a href="https://commons.wikimedia.org/wiki/File%3ASkyline_of_Vancouver%2C_Canada.jpg" target="_blank" rel="noopener">страница файла</a>.</li>
+          <li>Рио-де-Жанейро — bisonlux, «Praia de Copacabana», CC BY 2.0, <a href="https://commons.wikimedia.org/wiki/File%3APraia_de_Copacabana_-_Rio_de_Janeiro%2C_Brasil.jpg" target="_blank" rel="noopener">страница файла</a>.</li>
+          <li>Сан-Диего — Dirk Hansen, «La Jolla Shores view», CC BY-SA 3.0, <a href="https://commons.wikimedia.org/wiki/File%3ALa_Jolla_Shores_view_(cropped).jpg" target="_blank" rel="noopener">страница файла</a>.</li>
+          <li>Гонолулу — Farragutful, «2022 Views from Diamond Head 02», CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File%3A2022_Views_from_Diamond_Head_02.jpg" target="_blank" rel="noopener">страница файла</a>.</li>
+          <li>Дубай — imran shahabuddin, «Burj Khalifa and the Dubai skyline», CC BY 2.0, <a href="https://commons.wikimedia.org/wiki/File%3ABurj_Khalifa_(worlds_tallest_building)_and_the_Dubai_skyline_(25781049892).jpg" target="_blank" rel="noopener">страница файла</a>.</li>
+          <li>Занзибар — Mbz1, «Zanzibar sultan palace», CC BY-SA 3.0, <a href="https://commons.wikimedia.org/wiki/File%3AZanzibar_sultan_palace.jpg" target="_blank" rel="noopener">страница файла</a>.</li>
+          <li>Барселона — dronepicr, «Aerial view of La Sagrada Familia and Agbar Tower in Barcelona», CC BY 2.0, <a href="https://commons.wikimedia.org/wiki/File%3AAerial_view_of_La_Sagrada_Familia_and_Agbar_Tower_in_Barcelona%2C_Spain_(51227306750).jpg" target="_blank" rel="noopener">страница файла</a>.</li>
+          <li>Кейптаун — Der Berzerker, «Camps bay», CC BY-SA 2.0, <a href="https://commons.wikimedia.org/wiki/File%3ACamps_bay_(53460319478)_(cropped).jpg" target="_blank" rel="noopener">страница файла</a>.</li>
+          <li>Таити — Remi Jouan, «Papeete - Marina Taina», CC BY-SA 3.0, <a href="https://commons.wikimedia.org/wiki/File%3APapeete_-_Marina_Taina.JPG" target="_blank" rel="noopener">страница файла</a>.</li>
+          <li>Флорианополис — oscar fava, «Morro da Cruz, Florianópolis», CC BY 3.0, <a href="https://commons.wikimedia.org/wiki/File%3AMorro_da_Cruz%2C_Florian%C3%B3polis_-_SC%2C_Brazil_-_panoramio_(cropped).jpg" target="_blank" rel="noopener">страница файла</a>.</li>
+          <li>Сидней — Benh LIEU SONG, «Sydney Opera House and Harbour Bridge Dusk», CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File%3ASydney_Opera_House_and_Harbour_Bridge_Dusk_(2)_2019-06-21.jpg" target="_blank" rel="noopener">страница файла</a>.</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</section>
+<section class="section" aria-labelledby="cta-title">
+  <div class="page__container"><div class="cta">
+    <h2 id="cta-title">Вернуться к выбору</h2>
+    <p>Теперь, когда понятно, откуда данные, можно подобрать направление.</p>
+    <div class="cta__actions"><a class="button button--primary" href="match.html">Перейти к подбору</a><a class="button" href="tours.html">Каталог</a></div>
+  </div></div>
+</section>
+</main>
+<footer class="footer">
+  <div class="page__container">
+    <p class="footer__text">Источник данных: набор <a href="https://www.kaggle.com/datasets/furkanima/worldwide-travel-cities-ratings-and-climate" target="_blank" rel="noopener">«Worldwide Travel Cities (Ratings and Climate)»</a>, автор furkanima, Kaggle. Условия использования набора указаны на его странице на Kaggle.</p>
+    <p class="footer__text">Учебный проект. Иллюстрации и источники изображений: <a href="about.html#credits">страница «О данных»</a>.</p>
+  </div>
+</footer>
+<script type="module" src="js/pages/about.js"></script>
+</body>
+</html>
