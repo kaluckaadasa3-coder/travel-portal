@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<title>Направление — оценки и климат</title>
+<meta name="description" content="Карточка направления: оценки характеристик, климат по месяцам и рекомендации.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page">
+<a class="skip-link" href="#main">К основному содержимому</a>
+<header class="header">
+  <div class="page__container header__inner">
+    <a class="header__logo" href="index.html">Портал подбора направлений</a>
+    <nav class="header__nav" aria-label="Основная навигация">
+      <ul class="header__list">
+      <li><a class="header__link" href="index.html">Главная</a></li>
+      <li><a class="header__link" href="match.html">Подбор</a></li>
+      <li><a class="header__link" href="tours.html">Каталог</a></li>
+      <li><a class="header__link" href="map.html">Карта</a></li>
+      <li><a class="header__link" href="booking.html">Заявка</a></li>
+      <li><a class="header__link" href="favorites.html">Избранное <span class="header__fav" data-fav-count aria-label="в избранном">0</span></a></li>
+      <li><a class="header__link" href="about.html">О данных</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="page__main">
+<section class="hero" aria-labelledby="title">
+  <div class="page__container hero__inner">
+    <div>
+      <h1 class="hero__title" id="title">Направление</h1>
+      <p class="hero__lead" id="lead">Загружаем описание…</p>
+      <ul id="facts"></ul>
+      <div class="card__actions" id="actions"><a class="button button--primary" id="book-link" href="booking.html">Оформить демо-заявку</a></div>
+    </div>
+    <figure class="hero__figure hero__media" id="hero-media"><img src="images/placeholder-city-480.webp" srcset="images/placeholder-city-480.webp 480w, images/placeholder-city-960.webp 960w" sizes="(min-width:768px) 45vw, 100vw" width="480" height="320" alt="Иллюстрация-заглушка" loading="lazy"></figure>
+  </div>
+</section>
+<div class="page__container"><p class="loader" id="loader" role="status">Загружаем данные…</p>
+<p class="notice notice--error" id="error" role="alert" hidden></p></div>
+<section class="section" aria-labelledby="scales-title">
+  <div class="page__container">
+    <h2 class="section__title" id="scales-title">Оценки характеристик</h2>
+    <p>Каждая шкала показывает оценку от 0 до 5. Чем длиннее полоса, тем сильнее характеристика выражена в этом направлении. Оценки приведены к одной шкале, поэтому направления можно сравнивать между собой напрямую. Пустая полоса с прочерком означает, что данных нет, а не что оценка нулевая.</p>
+    <div id="scales"></div>
+  </div>
+</section>
+<section class="section section--alt" aria-labelledby="climate-title">
+  <div class="page__container">
+    <h2 class="section__title" id="climate-title">Климат по месяцам</h2>
+    <p>График показывает среднюю температуру воздуха в градусах Цельсия для каждого месяца. Он помогает выбрать сезон: сравните лето и зиму и найдите месяцы, когда погода вам подходит.</p>
+    <div class="chart"><div class="chart__canvas"><canvas id="chart" role="img" aria-label="График средней температуры по месяцам"></canvas></div>
+    <p class="chart__caption" id="chart-caption"></p></div>
+  </div>
+</section>
+<section class="section" aria-labelledby="about-title">
+  <div class="page__container">
+    <h2 class="section__title" id="about-title">Что важно знать о направлении</h2>
+    <p id="about-text"></p>
+    <h3>Выводы по данным</h3>
+    <ul id="conclusions"></ul>
+  </div>
+</section>
+<section class="section section--alt" aria-labelledby="similar-title">
+  <div class="page__container">
+    <h2 class="section__title" id="similar-title">Похожие направления</h2>
+    <p>Мы выбрали три города, чей профиль оценок ближе всего к этому направлению.</p>
+    <div class="grid grid--cards" id="similar"></div>
+  </div>
+</section>
+<section class="section" aria-labelledby="why-title">
+  <div class="page__container">
+    <h2 class="section__title" id="why-title">Зачем смотреть оценки и климат вместе</h2>
+    <p>Оценки характеристик отвечают на вопрос «что здесь можно делать», а климат по месяцам — «когда это удобно». По отдельности они говорят мало: город с высокими оценками пляжей может оказаться прохладным зимой, а направление с сильной культурой — попасть в сезон дождей. Смотрите шкалы и график рядом: выбирайте характеристики, которые важны именно вам, и месяц, когда погода совпадает с вашими планами.</p>
+    <p>Так сравнивать города честнее. Все оценки приведены к общей шкале от 0 до 5, средняя температура считается по многолетним нормам, а пропуски помечены как «нет данных». Поэтому карточка показывает профиль направления, а не рекламное обещание: она не подскажет цену тура, но поможет понять, подходит ли вам сезон и стиль отдыха.</p>
+  </div>
+</section>
+<section class="section" aria-labelledby="cta-title">
+  <div class="page__container"><div class="cta">
+    <h2 id="cta-title">Понравилось направление?</h2>
+    <p>Добавьте его в избранное, сравните с другими или попробуйте оформить демонстрационную заявку.</p>
+    <div class="cta__actions"><a class="button button--primary" href="booking.html">Демо-заявка</a><a class="button" href="tours.html">Вернуться в каталог</a></div>
+  </div></div>
+</section>
+</main>
+<footer class="footer">
+  <div class="page__container">
+    <p class="footer__text">Источник данных: набор <a href="https://www.kaggle.com/datasets/furkanima/worldwide-travel-cities-ratings-and-climate" target="_blank" rel="noopener">«Worldwide Travel Cities (Ratings and Climate)»</a>, автор furkanima, Kaggle. Условия использования набора указаны на его странице на Kaggle.</p>
+    <p class="footer__text">Учебный проект. Иллюстрации и источники изображений: <a href="about.html#credits">страница «О данных»</a>.</p>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+<script type="module" src="js/pages/tour.js"></script>
+</body>
+</html>
