@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<title>Каталог направлений</title>
+<meta name="description" content="Каталог направлений с поиском, фильтрами по региону, бюджету и продолжительности, сортировкой и пагинацией.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page">
+<a class="skip-link" href="#main">К основному содержимому</a>
+<header class="header">
+  <div class="page__container header__inner">
+    <a class="header__logo" href="index.html">Портал подбора направлений</a>
+    <nav class="header__nav" aria-label="Основная навигация">
+      <ul class="header__list">
+      <li><a class="header__link" href="index.html">Главная</a></li>
+      <li><a class="header__link" href="match.html">Подбор</a></li>
+      <li><a class="header__link header__link--current" href="tours.html" aria-current="page">Каталог</a></li>
+      <li><a class="header__link" href="map.html">Карта</a></li>
+      <li><a class="header__link" href="booking.html">Заявка</a></li>
+      <li><a class="header__link" href="favorites.html">Избранное <span class="header__fav" data-fav-count aria-label="в избранном">0</span></a></li>
+      <li><a class="header__link" href="about.html">О данных</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="page__main">
+<section class="hero hero--compact" aria-labelledby="hero-title">
+  <div class="page__container">
+    <h1 class="hero__title" id="hero-title">Каталог направлений</h1>
+    <p class="hero__lead">Здесь собраны все направления учебного набора. Найдите город по названию, отфильтруйте список по региону, уровню бюджета и рекомендуемой продолжительности поездки, а затем отсортируйте результат по средней оценке или по алфавиту. Каждую карточку можно открыть полностью или быстро просмотреть в окне.</p>
+    <form id="search-form" role="search" class="form"><div class="form__field"><label class="form__label" for="search">Поиск по городу или стране</label>
+    <input class="form__input" type="search" id="search" placeholder="Например, Лиссабон"></div></form>
+  </div>
+</section>
+<section class="section" aria-labelledby="filters-title">
+  <div class="page__container">
+    <h2 class="section__title" id="filters-title">Фильтры и сортировка</h2>
+    <p>Фильтры работают вместе: выбранный регион, уровень бюджета и продолжительность сужают список одновременно, а строка поиска ищет совпадение по названию города или страны. Сортировка меняет только порядок карточек, но не убирает их из выдачи. Кнопка сброса фильтров не предусмотрена: просто верните значения в положение «Все» или «Любой», и список снова покажет все направления.</p>
+    <p>Если результатов слишком много, сузьте выбор постепенно: сначала задайте регион, затем уровень бюджета и продолжительность. Сортировка по средней оценке ставит вперёд города с самым высоким средним баллом, а сортировка по названию помогает быстро найти конкретный город в алфавитном порядке. Карточка в каталоге короткая, поэтому открывайте страницу города, когда нужно увидеть график климата и полный профиль оценок.</p>
+    <div class="toolbar">
+      <div class="form__field"><label class="form__label" for="f-region">Регион</label><select class="form__input" id="f-region"><option value="">Все регионы</option></select></div>
+      <div class="form__field"><label class="form__label" for="f-budget">Уровень бюджета</label><select class="form__input" id="f-budget"><option value="">Любой</option><option value="1">Бюджетный</option><option value="2">Средний</option><option value="3">Высокий</option></select></div>
+      <div class="form__field"><label class="form__label" for="f-duration">Продолжительность</label><select class="form__input" id="f-duration"><option value="">Любая</option><option value="short">Короткая (до 4 дней)</option><option value="medium">Средняя (5–6 дней)</option><option value="long">Длинная (7 дней и больше)</option></select></div>
+      <div class="form__field"><label class="form__label" for="f-sort">Сортировка</label><select class="form__input" id="f-sort"><option value="rating">По средней оценке</option><option value="name">По названию</option></select></div>
+    </div>
+  </div>
+</section>
+<section class="section" aria-labelledby="grid-title">
+  <div class="page__container">
+    <h2 class="section__title" id="grid-title">Направления</h2>
+    <p class="loader" id="loader" role="status">Загружаем данные…</p>
+<p class="notice notice--error" id="error" role="alert" hidden></p>
+    <p id="count" role="status"></p>
+    <div class="grid grid--cards" id="grid"></div>
+  </div>
+</section>
+<section class="section section--alt" aria-labelledby="tip-title">
+  <div class="page__container section__split">
+    <div>
+      <h2 class="section__title" id="tip-title">Как читать оценки направлений</h2>
+      <p>Оценка от 0 до 5 показывает, насколько ярко выражена характеристика города: культура, природа, пляжи, кухня и другие. Это профиль места, а не рейтинг качества: высокая оценка пляжей не делает город лучше, а просто говорит, что здесь стоит отдыхать у воды.</p>
+      <p>Сравнивайте профили по девяти шкалам, бюджету и климату. Если данных нет, мы пишем «нет данных», а не ноль.</p>
+      <button class="button" type="button" data-modal="tpl-scores">Подробнее о шкале</button>
+    </div>
+    <img src="images/placeholder-city-480.webp" srcset="images/placeholder-city-480.webp 480w, images/placeholder-city-960.webp 960w" sizes="(min-width:768px) 45vw, 100vw" width="480" height="320" alt="Иллюстрация-заглушка: городской силуэт" loading="lazy">
+    <template id="tpl-scores" data-title="Как читать оценки"><p>Шкала от 0 до 5: 0 — характеристика почти не выражена, 5 — это главная особенность направления. Оценки взяты из открытого набора Kaggle и могут быть субъективными, поэтому используйте их для сравнения городов между собой, а не как точную меру качества.</p></template>
+  </div>
+</section>
+<section class="section" aria-labelledby="pag-title">
+  <div class="page__container">
+    <h2 class="section__title" id="pag-title">Страницы каталога</h2>
+    <p>На странице показано до девяти карточек. Переключайте страницы кнопками ниже: при смене фильтров список возвращается на первую страницу.</p>
+    <nav class="pagination" id="pagination" aria-label="Страницы каталога"></nav>
+  </div>
+</section>
+<section class="section" aria-labelledby="cta-title">
+  <div class="page__container"><div class="cta">
+    <h2 id="cta-title">Не хотите листать каталог?</h2>
+    <p>Пройдите короткий опросник, и портал сам отсортирует города по совпадению с вашими предпочтениями.</p>
+    <div class="cta__actions"><a class="button button--primary" href="match.html">Перейти к подбору</a><a class="button" href="map.html">Смотреть на карте</a></div>
+  </div></div>
+</section>
+</main>
+<footer class="footer">
+  <div class="page__container">
+    <p class="footer__text">Источник данных: набор <a href="https://www.kaggle.com/datasets/furkanima/worldwide-travel-cities-ratings-and-climate" target="_blank" rel="noopener">«Worldwide Travel Cities (Ratings and Climate)»</a>, автор furkanima, Kaggle. Условия использования набора указаны на его странице на Kaggle.</p>
+    <p class="footer__text">Учебный проект. Иллюстрации и источники изображений: <a href="about.html#credits">страница «О данных»</a>.</p>
+  </div>
+</footer>
+<script type="module" src="js/pages/tours.js"></script>
+</body>
+</html>
