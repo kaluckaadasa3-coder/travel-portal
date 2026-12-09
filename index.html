@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<title>Портал подбора направлений для путешествий</title>
+<meta name="description" content="Учебный портал: подберите направление для поездки по оценкам характеристик, бюджету и погоде.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page">
+<a class="skip-link" href="#main">К основному содержимому</a>
+<header class="header">
+  <div class="page__container header__inner">
+    <a class="header__logo" href="index.html">Портал подбора направлений</a>
+    <nav class="header__nav" aria-label="Основная навигация">
+      <ul class="header__list">
+      <li><a class="header__link header__link--current" href="index.html" aria-current="page">Главная</a></li>
+      <li><a class="header__link" href="match.html">Подбор</a></li>
+      <li><a class="header__link" href="tours.html">Каталог</a></li>
+      <li><a class="header__link" href="map.html">Карта</a></li>
+      <li><a class="header__link" href="booking.html">Заявка</a></li>
+      <li><a class="header__link" href="favorites.html">Избранное <span class="header__fav" data-fav-count aria-label="в избранном">0</span></a></li>
+      <li><a class="header__link" href="about.html">О данных</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="page__main">
+<section class="hero" aria-labelledby="hero-title">
+  <div class="page__container hero__inner">
+    <div>
+      <h1 class="hero__title" id="hero-title">Подберите направление для поездки по своим предпочтениям</h1>
+      <p class="hero__lead">В учебном каталоге сейчас <strong><span data-count>—</span> направлений</strong> из разных регионов мира: от пляжей Карибского моря до музейных кварталов Европы. Ответьте на четыре вопроса, и портал покажет города с процентом совпадения.</p>
+      <p><a class="button button--primary" href="match.html">Перейти к подбору</a> <a class="button" href="tours.html">Открыть каталог</a></p>
+      <p class="notice notice--demo">Это учебный демонстрационный портал. Туры, цены и бронирование в нем не предоставляются, заявки не отправляются и не сохраняются.</p>
+    </div>
+    <div class="hero__media"><img src="images/hero-800.webp" srcset="images/hero-800.webp 800w, images/hero-1600.webp 1600w" sizes="(min-width:768px) 45vw, 100vw" width="800" height="400" alt="Иллюстрация-заглушка: горы, море и солнце"></div>
+  </div>
+</section>
+<div class="page__container"><p class="loader" id="loader" role="status">Загружаем данные…</p>
+<p class="notice notice--error" id="error" role="alert" hidden></p></div>
+<section class="section" aria-labelledby="stats-title">
+  <div class="page__container">
+    <h2 class="section__title" id="stats-title">Портал в цифрах</h2>
+    <div class="grid grid--stats">
+      <div class="stat"><span class="stat__value" id="stat-countries">—</span><span class="stat__label">стран в каталоге</span></div>
+      <div class="stat"><span class="stat__value" id="stat-regions">—</span><span class="stat__label">регионов мира</span></div>
+      <div class="stat"><span class="stat__value" id="stat-rating">—</span><span class="stat__label">средняя оценка по шкале от 0 до 5</span></div>
+    </div>
+  </div>
+</section>
+<section class="section section--alt" aria-labelledby="how-title">
+  <div class="page__container section__split">
+    <div>
+      <h2 class="section__title" id="how-title">Как мы подбираем направления</h2>
+      <p>Подбор строится на оценках характеристик каждого города по шкале от 0 до 5: культура, приключения, природа, пляжи, ночная жизнь, кухня, оздоровление, городская среда и уединение. Вы отмечаете, что важно именно вам, и задаёте желаемый уровень для каждой темы. Портал сравнивает ваши пожелания с оценками города и считает процент совпадения: чем меньше разница между желаемым и фактическим уровнем, тем выше результат и выше место города в списке. Дополнительно можно ограничить уровень бюджета и выбрать месяц поездки с желаемой погодой, тогда города с неподходящей температурой исключаются из выдачи. Формула простая и описана на странице подбора, поэтому результат всегда можно проверить вручную. Это не предложение туроператора, а способ сузить круг вариантов перед планированием: вы получаете короткий список городов, которые стоит изучить подробнее.</p>
+    </div>
+    <img src="images/scheme-480.webp" srcset="images/scheme-480.webp 480w, images/scheme-960.webp 960w" sizes="(min-width:768px) 45vw, 100vw" width="480" height="320" alt="Схема подбора: предпочтения, сравнение с оценками города, результат" loading="lazy">
+  </div>
+</section>
+<section class="section" aria-labelledby="types-title">
+  <div class="page__container">
+    <h2 class="section__title" id="types-title">Три популярных типа отдыха</h2>
+    <div class="grid grid--cards" id="top-cards"><p>Загружаем карточки…</p></div>
+  </div>
+</section>
+<section class="section section--alt" aria-labelledby="faq-title">
+  <div class="page__container">
+    <h2 class="section__title" id="faq-title">Почему бронирование работает как демо</h2>
+    <div class="faq">
+      <details><summary>Можно ли здесь купить тур?</summary><p>Нет. Портал учебный: в нём нет туроператоров, цен, дат вылета и наличия мест. Мы подбираем направления, а слово «тур» означает поездку в целом.</p></details>
+      <details><summary>Что происходит после «Оформить заявку»?</summary><p>Вы заполняете демонстрационную форму и видите окно с пометкой «демо». Данные никуда не отправляются и не сохраняются, а черновик остаётся только в вашем браузере.</p></details>
+      <details><summary>Откуда взяты оценки городов?</summary><p>Из открытого набора данных на Kaggle. Оценки могут быть субъективными, подробности и ограничения описаны на странице «О данных».</p></details>
+    </div>
+  </div>
+</section>
+<section class="section" aria-labelledby="cta-title">
+  <div class="page__container"><div class="cta">
+    <h2 id="cta-title">Готовы выбрать направление?</h2>
+    <p>Укажите, что для вас важно, и получите список городов с процентом совпадения.</p>
+    <div class="cta__actions"><a class="button button--primary" href="match.html">Перейти к подбору</a><a class="button" href="tours.html">Смотреть каталог</a></div>
+  </div></div>
+</section>
+</main>
+<footer class="footer">
+  <div class="page__container">
+    <p class="footer__text">Источник данных: набор <a href="https://www.kaggle.com/datasets/furkanima/worldwide-travel-cities-ratings-and-climate" target="_blank" rel="noopener">«Worldwide Travel Cities (Ratings and Climate)»</a>, автор furkanima, Kaggle. Условия использования набора указаны на его странице на Kaggle.</p>
+    <p class="footer__text">Учебный проект. Иллюстрации и источники изображений: <a href="about.html#credits">страница «О данных»</a>.</p>
+  </div>
+</footer>
+<script type="module" src="js/pages/index.js"></script>
+</body>
+</html>
