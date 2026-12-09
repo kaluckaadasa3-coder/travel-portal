@@ -1,0 +1,12 @@
+.DS_Store
+node_modules/
+*.log
+.vscode/
+.idea/
+# исходные CSV с Kaggle (больше 10 МБ) в репозиторий не кладём
+raw/
+*.csv
+# служебные файлы Python
+__pycache__/
+*.pyc
+.screenshots/
