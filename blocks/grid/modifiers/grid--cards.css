@@ -1,0 +1,2 @@
+@media (min-width:768px){.grid--cards{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1280px){.grid--cards{grid-template-columns:repeat(3,1fr)}}
