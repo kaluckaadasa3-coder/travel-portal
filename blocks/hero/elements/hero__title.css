@@ -1,0 +1,3 @@
+.hero__title{margin-bottom:var(--space-3);letter-spacing:-.02em}
+.hero__title::after{content:"";display:block;width:64px;height:6px;border-radius:999px;margin-top:var(--space-2);
+  background:linear-gradient(90deg,var(--color-accent),var(--color-coral))}

@@ -1,0 +1,2 @@
+.hero--compact{padding:var(--space-4) 0}
+.hero--compact .hero__inner{grid-template-columns:1fr}

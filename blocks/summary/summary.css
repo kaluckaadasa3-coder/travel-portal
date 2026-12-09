@@ -1,0 +1,4 @@
+.summary{background:#fff;border:1px solid var(--color-line);border-radius:var(--radius);padding:var(--space-3)}
+.summary dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:var(--space-2)}
+.summary dt{color:var(--color-muted)}.summary dd{margin:0;font-weight:700;text-align:right}
+.summary dd,.summary dt{overflow-wrap:anywhere;min-width:0}

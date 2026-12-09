@@ -1,0 +1,5 @@
+.stat{position:relative;background:var(--color-surface);border:1px solid var(--color-line);border-radius:var(--radius);padding:var(--space-4);text-align:center;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+.stat::after{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:0;height:3px;background:linear-gradient(90deg,var(--color-accent),var(--color-coral));transition:width .35s ease}
+.stat:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(11,79,108,.14);border-color:rgba(1,186,239,.45)}
+.stat:hover::after{width:60%}
+@media (prefers-reduced-motion:reduce){.stat{transition:none}.stat:hover{transform:none}}

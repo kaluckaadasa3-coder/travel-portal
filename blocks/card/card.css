@@ -1,0 +1,6 @@
+.card{position:relative;background:var(--color-surface);border:1px solid var(--color-line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.22,.61,.36,1),box-shadow .35s ease,border-color .35s ease}
+.card::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--color-accent),var(--color-coral));opacity:0;transition:opacity .35s ease;z-index:1}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 38px rgba(11,79,108,.18);border-color:rgba(1,186,239,.5)}
+.card:hover::before{opacity:1}
+.card:focus-within{transform:translateY(-6px);box-shadow:0 18px 38px rgba(11,79,108,.18);border-color:rgba(1,186,239,.5)}
+@media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover,.card:focus-within{transform:none}}

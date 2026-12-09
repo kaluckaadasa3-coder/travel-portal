@@ -1,0 +1,7 @@
+.hero__media{position:relative}
+.hero__media img{border-radius:calc(var(--radius) + 6px);box-shadow:0 18px 40px rgba(11,79,108,.22);width:100%}
+@media (min-width:768px){
+  .hero__media img{animation:hero-float 7s ease-in-out infinite}
+}
+@keyframes hero-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@media (prefers-reduced-motion:reduce){.hero__media img{animation:none}}

@@ -1,0 +1,2 @@
+.scale__fill{display:block;height:100%;background:linear-gradient(90deg,var(--color-teal),var(--color-accent));border-radius:999px;transition:width .8s cubic-bezier(.22,.61,.36,1)}
+@media (prefers-reduced-motion:reduce){.scale__fill{transition:none}}

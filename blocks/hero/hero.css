@@ -1,0 +1,5 @@
+.hero{position:relative;overflow:hidden;padding:var(--space-6) 0;
+  background:
+    radial-gradient(36rem 36rem at 90% -20%,rgba(1,186,239,.22),transparent 60%),
+    radial-gradient(28rem 28rem at 4% 120%,rgba(242,143,59,.22),transparent 60%),
+    linear-gradient(140deg,var(--color-sand),var(--color-bg) 72%)}
