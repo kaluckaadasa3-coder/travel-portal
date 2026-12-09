@@ -1,0 +1,4 @@
+.header__fav{display:inline-block;background:var(--color-accent);color:#12303D;border-radius:999px;padding:0 .5rem;font-size:.8rem;font-weight:700;margin-left:.25rem}
+.header__fav--pop{animation:fav-pop .35s cubic-bezier(.22,.61,.36,1)}
+@keyframes fav-pop{0%{transform:scale(1)}35%{transform:scale(1.4)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.header__fav--pop{animation:none}}

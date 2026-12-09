@@ -1,0 +1,4 @@
+.footer{position:relative;background:linear-gradient(120deg,var(--color-primary-dark),var(--color-primary));color:#E8F1F4;padding:var(--space-4) 0;margin-top:var(--space-5);font-size:.95rem;overflow:hidden}
+.footer::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--color-accent),var(--color-coral))}
+.footer a{color:#fff;transition:color .2s ease}
+.footer a:hover{color:var(--color-sky)}

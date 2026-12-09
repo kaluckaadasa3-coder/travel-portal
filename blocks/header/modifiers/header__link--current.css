@@ -1,0 +1,2 @@
+.header__link--current{font-weight:700}
+.header__link--current::after{transform:scaleX(1);background:var(--color-accent)}

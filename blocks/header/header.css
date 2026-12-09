@@ -1,0 +1,2 @@
+.header{background:linear-gradient(120deg,var(--color-primary),var(--color-primary-dark));color:#fff;position:sticky;top:0;z-index:50;box-shadow:0 2px 14px rgba(8,58,80,.28);transition:box-shadow .3s ease,padding .3s ease}
+.header--scrolled{box-shadow:0 10px 28px rgba(8,58,80,.36)}

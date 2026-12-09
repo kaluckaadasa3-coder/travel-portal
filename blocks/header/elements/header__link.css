@@ -1,0 +1,5 @@
+.header__link{position:relative;color:#fff;text-decoration:none;padding:var(--space-1) 0;display:inline-block;font-size:.95rem}
+.header__link::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:2px;background:var(--color-sky);transform:scaleX(0);transform-origin:left center;transition:transform .3s cubic-bezier(.22,.61,.36,1)}
+.header__link:hover{color:#fff}
+.header__link:hover::after,.header__link:focus-visible::after{transform:scaleX(1)}
+@media (prefers-reduced-motion:reduce){.header__link::after{transition:none}}
