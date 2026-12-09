@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<title>Демо-заявка на поездку</title>
+<meta name="description" content="Демонстрационная форма заявки с валидацией и учебным расчётом стоимости. Заявка не отправляется.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page">
+<a class="skip-link" href="#main">К основному содержимому</a>
+<header class="header">
+  <div class="page__container header__inner">
+    <a class="header__logo" href="index.html">Портал подбора направлений</a>
+    <nav class="header__nav" aria-label="Основная навигация">
+      <ul class="header__list">
+      <li><a class="header__link" href="index.html">Главная</a></li>
+      <li><a class="header__link" href="match.html">Подбор</a></li>
+      <li><a class="header__link" href="tours.html">Каталог</a></li>
+      <li><a class="header__link" href="map.html">Карта</a></li>
+      <li><a class="header__link header__link--current" href="booking.html" aria-current="page">Заявка</a></li>
+      <li><a class="header__link" href="favorites.html">Избранное <span class="header__fav" data-fav-count aria-label="в избранном">0</span></a></li>
+      <li><a class="header__link" href="about.html">О данных</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="page__main">
+<section class="hero hero--compact" aria-labelledby="hero-title">
+  <div class="page__container">
+    <h1 class="hero__title" id="hero-title">Демо-заявка: <span id="dest-title">направление</span></h1>
+    <p class="hero__lead">Заполните форму и увидите, как выглядит оформление заявки на поездку. Это демонстрационный интерфейс с пометкой «демо»: заявка нигде не регистрируется, а расчёт стоимости построен на учебных значениях.</p>
+    <p class="notice notice--demo">Это учебный демонстрационный портал. Туры, цены и бронирование в нем не предоставляются, заявки не отправляются и не сохраняются.</p>
+  </div>
+</section>
+<section class="section" aria-labelledby="form-title">
+  <div class="page__container section__split">
+    <div>
+      <h2 class="section__title" id="form-title">Данные заявки</h2>
+      <p class="loader" id="loader" role="status">Загружаем данные…</p>
+<p class="notice notice--error" id="error" role="alert" hidden></p>
+      <form class="form" id="booking-form" novalidate>
+        <div class="form__field"><label class="form__label" for="destination">Направление</label><select class="form__input" id="destination"></select></div>
+        <div class="form__field"><label class="form__label" for="name">Имя</label><input class="form__input" id="name" autocomplete="name" aria-describedby="name-err"><p class="form__error" id="name-err"></p></div>
+        <div class="form__field"><label class="form__label" for="email">Электронная почта</label><input class="form__input" id="email" type="email" autocomplete="email" aria-describedby="email-err"><p class="form__error" id="email-err"></p></div>
+        <div class="form__row">
+          <div class="form__field"><label class="form__label" for="date-from">Дата начала</label><input class="form__input" id="date-from" type="date" aria-describedby="date-from-err"><p class="form__error" id="date-from-err"></p></div>
+          <div class="form__field"><label class="form__label" for="date-to">Дата окончания</label><input class="form__input" id="date-to" type="date" aria-describedby="date-to-err"><p class="form__error" id="date-to-err"></p></div>
+        </div>
+        <div class="form__field"><label class="form__label" for="people">Число путешественников</label><input class="form__input" id="people" type="number" min="1" max="10" value="2" aria-describedby="people-err"><p class="form__error" id="people-err"></p></div>
+        <button class="button button--primary" id="submit" type="submit">Оформить демо-заявку</button>
+      </form>
+    </div>
+    <div>
+      <h2 class="section__title" id="sum-title">Сводка заявки</h2>
+      <div id="summary" class="summary"></div>
+      <div class="summary summary--total"><p><strong>Учебная оценка стоимости:</strong></p><p id="total"></p><p id="book-note" role="status"></p>
+      <p class="card__meta">Формула: (перелёт + проживание за ночь × число ночей) × число человек + активности. Значения заданы в данных как учебные.</p></div>
+    </div>
+  </div>
+</section>
+<section class="section section--alt" aria-labelledby="after-title">
+  <div class="page__container section__split">
+    <div>
+      <h2 class="section__title" id="after-title">Что происходит после нажатия кнопки</h2>
+      <p>Ничего не отправляется. Форма проверяет поля, а затем открывает окно с сообщением, что это демо и данные не сохранены. Пока вы заполняете форму, черновик формы (без электронной почты) хранится в localStorage вашего браузера, не передаётся на сервер и пропадает при очистке данных сайта. Мы не собираем адреса почты, не берём оплату и не резервируем места: на портале нет ни одной реальной цены. Если захотите поехать, проверяйте актуальные условия на официальных сайтах перевозчиков и отелей, а также требования к визам и безопасности.</p>
+      <p>Стоимость в сводке считает учебная формула из данных, поэтому её нельзя воспринимать как реальный бюджет поездки. Она нужна, чтобы показать, как устроен расчёт, и не связана с тарифами перевозчиков и отелей. Число путешественников влияет на стоимость перелёта и активностей, а срок поездки — на проживание.</p>
+    </div>
+    <img src="images/placeholder-beach-480.webp" srcset="images/placeholder-beach-480.webp 480w, images/placeholder-beach-960.webp 960w" sizes="(min-width:768px) 45vw, 100vw" width="480" height="320" alt="Иллюстрация-заглушка: пляж и море" loading="lazy">
+  </div>
+</section>
+<section class="section" aria-labelledby="links-title">
+  <div class="page__container">
+    <h2 class="section__title" id="links-title">Вернуться к выбору</h2>
+    <p>Перейдите в <a href="tours.html">каталог</a> или <a href="match.html">подбор</a>, чтобы выбрать другое направление, либо откройте <a href="favorites.html">избранное</a>.</p>
+  </div>
+</section>
+<section class="section" aria-labelledby="cta-title">
+  <div class="page__container"><div class="cta">
+    <h2 id="cta-title">Хотите сравнить варианты?</h2>
+    <p>Пройдите подбор по предпочтениям или вернитесь к полному списку направлений.</p>
+    <div class="cta__actions"><a class="button button--primary" href="match.html">Перейти к подбору</a><a class="button" href="tours.html">Каталог</a></div>
+  </div></div>
+</section>
+</main>
+<footer class="footer">
+  <div class="page__container">
+    <p class="footer__text">Источник данных: набор <a href="https://www.kaggle.com/datasets/furkanima/worldwide-travel-cities-ratings-and-climate" target="_blank" rel="noopener">«Worldwide Travel Cities (Ratings and Climate)»</a>, автор furkanima, Kaggle. Условия использования набора указаны на его странице на Kaggle.</p>
+    <p class="footer__text">Учебный проект. Иллюстрации и источники изображений: <a href="about.html#credits">страница «О данных»</a>.</p>
+  </div>
+</footer>
+<script type="module" src="js/pages/booking.js"></script>
+</body>
+</html>
