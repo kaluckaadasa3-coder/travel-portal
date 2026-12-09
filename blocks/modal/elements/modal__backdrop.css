@@ -1,0 +1,3 @@
+.modal__backdrop{position:absolute;inset:0;background:rgba(8,58,80,.65);animation:modal-fade .25s ease}
+@keyframes modal-fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.modal__backdrop{animation:none}}
