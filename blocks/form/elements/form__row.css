@@ -1,0 +1,2 @@
+.form__row{display:grid;gap:var(--space-3)}
+@media (min-width:768px){.form__row{grid-template-columns:1fr 1fr}}

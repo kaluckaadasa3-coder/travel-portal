@@ -1,0 +1,2 @@
+.button--primary{background:var(--color-accent);border-color:var(--color-accent);color:#12303D}
+.button--primary:hover{background:#D97A28;border-color:#D97A28;color:#12303D;box-shadow:0 10px 22px rgba(242,143,59,.4)}

@@ -1,0 +1,5 @@
+.loader{display:flex;align-items:center;gap:var(--space-2);color:var(--color-muted);padding:var(--space-3) 0}
+.loader::before{content:"";width:1.2rem;height:1.2rem;border:3px solid var(--color-sand);border-top-color:var(--color-primary);border-radius:50%;animation:spin 1s linear infinite}
+.loader[hidden]{display:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.loader::before{animation:none}html{scroll-behavior:auto}}

@@ -1,0 +1,5 @@
+.form__input{font:inherit;padding:.6rem .75rem;border:2px solid var(--color-line);border-radius:8px;background:#fff;color:var(--color-text);min-height:44px;width:100%;transition:border-color .2s ease,box-shadow .2s ease}
+.form__input:hover{border-color:#B9CBD3}
+.form__input:focus{border-color:var(--color-blue);outline:none;box-shadow:0 0 0 4px rgba(1,186,239,.18)}
+input[type=range].form__input{padding:0;border:0;min-height:32px;accent-color:var(--color-primary)}
+input[type=range].form__input:hover{border:0;box-shadow:none}
