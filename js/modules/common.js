@@ -15,6 +15,7 @@ export function initCommon() {
   });
   initReveal();
   initHeaderScroll();
+  initMobileMenu();
 }
 
 function initHeaderScroll() {
@@ -23,6 +24,35 @@ function initHeaderScroll() {
   const onScroll = () => header.classList.toggle('header--scrolled', window.scrollY > 8);
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
+}
+
+function initMobileMenu() {
+  const header = document.querySelector('.header');
+  const nav = header && header.querySelector('.header__nav');
+  if (!nav) return;
+  nav.id = nav.id || 'main-nav';
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'header__toggle';
+  btn.setAttribute('aria-controls', nav.id);
+  btn.setAttribute('aria-expanded', 'false');
+  btn.setAttribute('aria-label', 'Открыть меню');
+  btn.innerHTML = '<span class="header__burger" aria-hidden="true"></span>';
+  nav.before(btn);
+  header.classList.add('header--js');
+
+  const setOpen = (open, returnFocus) => {
+    header.classList.toggle('header--open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+    if (!open && returnFocus) btn.focus();
+  };
+  btn.addEventListener('click', () => setOpen(!header.classList.contains('header--open')));
+  nav.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && header.classList.contains('header--open')) setOpen(false, true);
+  });
+  window.matchMedia('(min-width: 768px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
 }
 
 export function showError(box, msg) { box.textContent = msg; box.hidden = false; }
