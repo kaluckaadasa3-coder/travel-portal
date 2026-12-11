@@ -2,9 +2,9 @@
 
 > Это учебный демонстрационный портал. Туры, цены и бронирование в нём не предоставляются, заявки не отправляются и не сохраняются.
 
-**Сайт (GitHub Pages):** https://kaluckaadasa3-coder.github.io/travel-portal/
-**Ноутбук Google Colab с очисткой данных:** https://colab.research.google.com/drive/1dIAVak0i8Do9qbbrlaVrSNyOuqDL3zOA?usp=sharing
-**Набор данных:** [Worldwide Travel Cities (Ratings and Climate)](https://www.kaggle.com/datasets/furkanima/worldwide-travel-cities-ratings-and-climate), автор furkanima, Kaggle. Лицензия набора: MIT. Дата последнего обновления на Kaggle: 10 января 2025 года, номер версии не указан.
+**Сайт (GitHub Pages):**https://kaluckaadasa3-coder.github.io/travel-portal/
+**Ноутбук Google Colab с очисткой данных:** https://colab.research.google.com/drive/1dIAVak0i8Do9qbbrlaVrSNyOuqDL3zOA?authuser=2
+**Набор данных:** [Worldwide Travel Cities (Ratings and Climate)](https://www.kaggle.com/datasets/furkanima/worldwide-travel-cities-ratings-and-climate), автор furkanima, Kaggle. Лицензия набора: MIT. Дата последнего обновления на Kaggle: 10 января 2025 года.
 
 ## Цель
 Многостраничный статический сайт, где пользователь задаёт предпочтения (пляж, культура, природа, кухня, бюджет, месяц), получает список направлений с процентом совпадения, смотрит карточки, оценки и климат, добавляет города в избранное и заполняет демо-заявку.
