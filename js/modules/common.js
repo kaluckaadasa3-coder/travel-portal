@@ -16,6 +16,7 @@ export function initCommon() {
   initReveal();
   initHeaderScroll();
   initMobileMenu();
+  initToTop();
 }
 
 function initHeaderScroll() {
@@ -53,6 +54,30 @@ function initMobileMenu() {
     if (e.key === 'Escape' && header.classList.contains('header--open')) setOpen(false, true);
   });
   window.matchMedia('(min-width: 768px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
+}
+
+function initToTop() {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'totop';
+  btn.setAttribute('aria-label', 'Наверх');
+  btn.title = 'Наверх';
+  btn.hidden = true;
+  btn.innerHTML = '<span class="totop__icon" aria-hidden="true"></span>';
+  document.body.append(btn);
+  const onScroll = () => {
+    const show = window.scrollY > 600;
+    btn.hidden = !show;
+    btn.classList.toggle('totop--visible', show);
+  };
+  btn.addEventListener('click', () => {
+    const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
+    const skip = document.querySelector('.skip-link');
+    if (skip) { skip.focus({ preventScroll: true }); skip.blur(); }
+  });
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
 }
 
 export function showError(box, msg) { box.textContent = msg; box.hidden = false; }
