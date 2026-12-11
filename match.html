@@ -81,7 +81,11 @@
       <p>Пример: вы хотите пляжи на уровне 5, а у города оценка 4; кухню на уровне 4, а оценка 5. Разницы равны 1 и 1, средняя разница — 1 из 5, то есть 20%. Совпадение равно 100 − 20 = 80%. Учитываются только отмеченные характеристики, а оценки «нет данных» пропускаются. Месяц поездки работает как фильтр: города, где средняя температура не подходит под выбранную погоду, в список не попадают.</p>
       <button class="button" type="button" id="formula-btn">Показать расчёт в окне</button>
     </div>
-    <img src="images/scheme-480.webp" srcset="images/scheme-480.webp 480w, images/scheme-960.webp 960w" sizes="(min-width:768px) 45vw, 100vw" width="480" height="320" alt="Схема расчёта процента совпадения" loading="lazy">
+    <ol class="steps" role="list" aria-label="Расчёт процента совпадения">
+      <li class="steps__item"><span class="steps__number" aria-hidden="true">1</span><span><span class="steps__title">Разница</span><span class="steps__text">По каждой отмеченной характеристике считаем разницу с оценкой города.</span></span></li>
+      <li class="steps__item"><span class="steps__number" aria-hidden="true">2</span><span><span class="steps__title">Среднее</span><span class="steps__text">Находим среднюю разницу и приводим её к шкале 0–5.</span></span></li>
+      <li class="steps__item"><span class="steps__number" aria-hidden="true">3</span><span><span class="steps__title">Результат</span><span class="steps__text">Совпадение = 100 минус средняя разница в процентах.</span></span></li>
+    </ol>
   </div>
 </section>
 <section class="section section--alt" aria-labelledby="links-title">
