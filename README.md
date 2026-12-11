@@ -4,7 +4,7 @@
 
 **Сайт (GitHub Pages):** [ВСТАВЬТЕ ССЫЛКУ]
 **Ноутбук Google Colab с очисткой данных:** [ВСТАВЬТЕ ССЫЛКУ]
-**Набор данных:** [Worldwide Travel Cities (Ratings and Climate)](https://www.kaggle.com/datasets/furkanima/worldwide-travel-cities-ratings-and-climate), автор furkanima, Kaggle. Лицензия набора указана на его странице на Kaggle — проверьте и укажите её перед сдачей.
+**Набор данных:** [Worldwide Travel Cities (Ratings and Climate)](https://www.kaggle.com/datasets/furkanima/worldwide-travel-cities-ratings-and-climate), автор furkanima, Kaggle. Лицензия набора: MIT. Дата последнего обновления на Kaggle: 10 января 2025 года, номер версии не указан.
 
 ## Цель
 Многостраничный статический сайт, где пользователь задаёт предпочтения (пляж, культура, природа, кухня, бюджет, месяц), получает список направлений с процентом совпадения, смотрит карточки, оценки и климат, добавляет города в избранное и заполняет демо-заявку.
@@ -30,7 +30,7 @@ blocks/<блок>/    <блок>.css, elements/<блок>__<элемент>.css,
 js/modules/       data, format, favorites, modal, match, cards, common
 js/pages/         скрипт каждой страницы
 data/             destinations.json, regions.json
-images/           WebP-изображения: фото 12 направлений (srcset 480/960), иллюстрации-заглушки, hero 800/1600 и иконки
+images/           WebP-изображения: фото 12 направлений (srcset 480/960), иллюстрации Magnific (пляж, город, старый город, природа), hero 800/1600 и иконки
 scripts/          prepare_data.py, dicts.py, prepare_data_colab.ipynb
 ```
 
@@ -49,4 +49,18 @@ scripts/          prepare_data.py, dicts.py, prepare_data_colab.ipynb
 Нужен локальный сервер (fetch не работает с file://): `python -m http.server 8000`, затем http://localhost:8000.
 
 ## Лицензии и источники
-Код: MIT (LICENSE). Данные: Kaggle, furkanima. Карта: © участники OpenStreetMap. Иллюстрации-заглушки созданы автором проекта. Фотографии направлений: Wikimedia Commons (лицензии CC0, CC BY и CC BY-SA), полный список авторов и ссылок — на странице [about.html#credits](about.html#credits).
+Код: MIT (LICENSE). Данные: Kaggle, furkanima (лицензия MIT). Карта: © участники OpenStreetMap. Иллюстрации: [Magnific](https://www.magnific.com/), Designed by Magnific (подробности в разделе «Источники изображений» ниже). Фотографии направлений: Wikimedia Commons (лицензии CC0, CC BY и CC BY-SA), полный список авторов и ссылок — на странице [about.html#credits](about.html#credits).
+
+## Источники изображений
+
+Иллюстрации на портале взяты с сайта [Magnific](https://www.magnific.com/) по бесплатной лицензии с обязательным указанием авторства. Файлы изменены: обрезаны, уменьшены и преобразованы в WebP. Исходные файлы в репозитории не распространяются.
+
+| Файл | Ресурс | Автор | Источник |
+|---|---|---|---|
+| `hero-800/1600.webp` | Hand drawn flat design mountain landscape | magnific | [страница ресурса](https://www.magnific.com/ru/free-vector/hand-drawn-flat-design-mountain-landscape_20008382.htm) |
+| `placeholder-beach-480/960.webp` | Hand drawn tropical background | pikisuperstar | [страница ресурса](https://www.magnific.com/ru/free-vector/hand-drawn-tropical-background_27261776.htm) |
+| `placeholder-city-480/960.webp` | Urban city background video conferencing | magnific | [страница ресурса](https://www.magnific.com/ru/free-vector/urban-city-background-video-conferencing_9901856.htm) |
+| `placeholder-culture-480/960.webp` | Flat design church building illustration | magnific | [страница ресурса](https://www.magnific.com/ru/free-vector/flat-design-church-building-illustration_28629682.htm) |
+| `placeholder-nature-480/960.webp` | Beautiful spring landscape background | magnific | [страница ресурса](https://www.magnific.com/ru/free-vector/beautiful-spring-landscape-background_12428404.htm) |
+
+Designed by [Magnific](https://www.magnific.com/).

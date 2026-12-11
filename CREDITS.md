@@ -20,3 +20,17 @@
 | Сидней | Sydney Opera House and Harbour Bridge Dusk (2) 2019-06-21.jpg | Benh LIEU SONG ( Flickr ) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [страница файла](https://commons.wikimedia.org/wiki/File%3ASydney_Opera_House_and_Harbour_Bridge_Dusk_(2)_2019-06-21.jpg) |
 | Таити | Papeete - Marina Taina.JPG | Remi Jouan | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) | [страница файла](https://commons.wikimedia.org/wiki/File%3APapeete_-_Marina_Taina.JPG) |
 | Флорианополис | Morro da Cruz, Florianópolis - SC, Brazil - panoramio (cropped).jpg | oscar fava | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) | [страница файла](https://commons.wikimedia.org/wiki/File%3AMorro_da_Cruz%2C_Florian%C3%B3polis_-_SC%2C_Brazil_-_panoramio_(cropped).jpg) |
+
+## Иллюстрации (Magnific)
+
+Бесплатная лицензия Magnific с указанием авторства. Файлы обрезаны и преобразованы в WebP, исходные файлы не распространяются.
+
+| Файл | Ресурс | Автор | Источник |
+|---|---|---|---|
+| `hero-800/1600.webp` | Hand drawn flat design mountain landscape | magnific | [страница ресурса](https://www.magnific.com/ru/free-vector/hand-drawn-flat-design-mountain-landscape_20008382.htm) |
+| `placeholder-beach-480/960.webp` | Hand drawn tropical background | pikisuperstar | [страница ресурса](https://www.magnific.com/ru/free-vector/hand-drawn-tropical-background_27261776.htm) |
+| `placeholder-city-480/960.webp` | Urban city background video conferencing | magnific | [страница ресурса](https://www.magnific.com/ru/free-vector/urban-city-background-video-conferencing_9901856.htm) |
+| `placeholder-culture-480/960.webp` | Flat design church building illustration | magnific | [страница ресурса](https://www.magnific.com/ru/free-vector/flat-design-church-building-illustration_28629682.htm) |
+| `placeholder-nature-480/960.webp` | Beautiful spring landscape background | magnific | [страница ресурса](https://www.magnific.com/ru/free-vector/beautiful-spring-landscape-background_12428404.htm) |
+
+Designed by [Magnific](https://www.magnific.com/).
