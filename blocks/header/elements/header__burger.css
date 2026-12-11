@@ -1,0 +1,9 @@
+.header__burger,.header__burger::before,.header__burger::after{display:block;width:22px;height:2px;border-radius:2px;background:#fff;transition:transform .25s ease,background .25s ease}
+.header__burger{position:relative}
+.header__burger::before,.header__burger::after{content:"";position:absolute;left:0}
+.header__burger::before{top:-7px}
+.header__burger::after{top:7px}
+.header--open .header__burger{background:transparent}
+.header--open .header__burger::before{transform:translateY(7px) rotate(45deg)}
+.header--open .header__burger::after{transform:translateY(-7px) rotate(-45deg)}
+@media (prefers-reduced-motion:reduce){.header__burger,.header__burger::before,.header__burger::after{transition:none}}
