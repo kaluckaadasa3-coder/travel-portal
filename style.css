@@ -41,6 +41,9 @@
 @import url("blocks/grid/modifiers/grid--cards.css");
 @import url("blocks/grid/modifiers/grid--stats.css");
 @import url("blocks/header/header.css");
+@import url("blocks/totop/totop.css");
+@import url("blocks/totop/elements/totop__icon.css");
+@import url("blocks/totop/modifiers/totop--visible.css");
 @import url("blocks/header/elements/header__fav.css");
 @import url("blocks/header/elements/header__inner.css");
 @import url("blocks/header/elements/header__link.css");
