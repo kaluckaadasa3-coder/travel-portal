@@ -10,11 +10,11 @@
 Многостраничный статический сайт, где пользователь задаёт предпочтения (пляж, культура, природа, кухня, бюджет, месяц), получает список направлений с процентом совпадения, смотрит карточки, оценки и климат, добавляет города в избранное и заполняет демо-заявку.
 
 ## Скриншоты
-![Главная страница](images/screenshots/01-index.png)
-![Подбор по предпочтениям](images/screenshots/02-match.png)
-![Каталог направлений](images/screenshots/03-catalog.png)
-![Карточка направления](images/screenshots/04-tour.png)
-![Карта направлений](images/screenshots/05-map.png)
+![Главная страница](images/screenshots/01-index.jpg)
+![Подбор по предпочтениям](images/screenshots/02-match.jpg)
+![Каталог направлений](images/screenshots/03-catalog.jpg)
+![Карточка направления](images/screenshots/04-tour.jpg)
+![Карта направлений](images/screenshots/05-map.jpg)
 
 ## Стек
 HTML5, CSS (CSS-переменные, Nested БЭМ, mobile-first, без фреймворков), JavaScript (ES-модули, fetch, localStorage), Chart.js 4.4.1 (графики), Leaflet 1.9.4 (карта), Python + pandas (подготовка данных).
