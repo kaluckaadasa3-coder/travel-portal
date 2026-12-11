@@ -5,6 +5,15 @@ import { avgRating } from '../modules/format.js';
 
 initCommon();
 const PER_PAGE = 9;
+
+// Какие номера страниц показывать: первая, последняя и соседи текущей (остальное сворачивается в «…»).
+function pageNumbers(page, pages) {
+  const set = new Set([1, pages, page - 1, page, page + 1]);
+  if (page <= 3) [2, 3, 4].forEach((n) => set.add(n));
+  if (page >= pages - 2) [pages - 1, pages - 2, pages - 3].forEach((n) => set.add(n));
+  return [...set].filter((n) => n >= 1 && n <= pages).sort((a, b) => a - b);
+}
+
 const $ = (id) => document.getElementById(id);
 const dests = await loadDestinations({ loader: $('loader'), errorBox: $('error') });
 let page = 1;
@@ -37,15 +46,32 @@ if (dests) {
     const grid = $('grid');
     grid.replaceChildren(...list.slice((page - 1) * PER_PAGE, page * PER_PAGE).map((d) => renderCard(d)));
     $('count').textContent = list.length ? `Найдено направлений: ${list.length}` : 'Ничего не найдено. Измените фильтры.';
+    $('count').textContent += pages > 1 ? `. Страница ${page} из ${pages}` : '';
     const pag = $('pagination');
     pag.replaceChildren();
-    if (pages > 1) for (let i = 1; i <= pages; i++) {
-      const b = document.createElement('button');
-      b.type = 'button'; b.className = 'button button--small' + (i === page ? ' button--active' : '');
-      b.textContent = String(i); b.setAttribute('aria-label', `Страница ${i}`);
-      if (i === page) b.setAttribute('aria-current', 'page');
-      b.addEventListener('click', () => { page = i; render(); $('grid').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
-      pag.append(b);
+    if (pages > 1) {
+      const go = (n) => { page = n; render(); $('grid').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+      const makeBtn = (text, label, n, disabled) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'button button--small'; b.textContent = text;
+        b.setAttribute('aria-label', label); b.disabled = disabled;
+        b.addEventListener('click', () => go(n));
+        return b;
+      };
+      pag.append(makeBtn('‹', 'Предыдущая страница', page - 1, page === 1));
+      let prev = 0;
+      pageNumbers(page, pages).forEach((n) => {
+        if (n - prev > 1) {
+          const gap = document.createElement('span');
+          gap.className = 'pagination__gap'; gap.textContent = '…'; gap.setAttribute('aria-hidden', 'true');
+          pag.append(gap);
+        }
+        const b = makeBtn(String(n), `Страница ${n}`, n, false);
+        if (n === page) { b.classList.add('button--active'); b.setAttribute('aria-current', 'page'); }
+        pag.append(b);
+        prev = n;
+      });
+      pag.append(makeBtn('›', 'Следующая страница', page + 1, page === pages));
     }
   }
   ['search', 'f-region', 'f-budget', 'f-duration', 'f-sort'].forEach((id) => $(id).addEventListener('input', () => { page = 1; render(); }));
