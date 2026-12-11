@@ -36,7 +36,7 @@ export function cityImage(d, cls = 'card__media') {
   const kind = imageKind(d);
   const img = el('img', {
     class: cls, loading: 'lazy', width: 480, height: 320,
-    alt: d.photo ? `Фотография: ${d.nameRu}` : `Иллюстрация-заглушка для направления ${d.nameRu}`
+    alt: d.photo ? `Фотография: ${d.nameRu}` : `Обобщённая иллюстрация для направления ${d.nameRu}`
   });
   if (d.photo) {
     const base = d.photo.replace(/-960\.webp$/, '');
