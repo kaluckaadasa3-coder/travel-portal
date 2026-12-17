@@ -16,9 +16,10 @@
  6. Русские названия стран/городов/регионов по словарю (если перевода нет, остаётся оригинал).
  7. Отбор --limit направлений (по сумме оценок), чтобы файл не превышал 1-2 МБ.
  8. Учебные цены перелёта и проживания (в наборе цен нет!) — детерминированно по региону и бюджету.
- 9. Агрегаты по регионам и типам отдыха -> regions.json.
+ 9. Краткое описание на русском (поле short) собирается из данных самого направления.
+10. Агрегаты по регионам и типам отдыха -> regions.json.
 """
-import argparse, ast, json, math, random, re, sys
+import argparse, ast, json, math, random, re, sys, unicodedata
 from pathlib import Path
 
 from dicts import CITY_RU, COUNTRY_RU, REGION_RU
@@ -40,13 +41,43 @@ ACTIVITY_BY_BUDGET = {1: 60, 2: 120, 3: 250}
 # Реальные фотографии направлений (источник — Wikimedia Commons, лицензии CC0, CC BY и CC BY-SA;
 # авторы и ссылки — в CREDITS.md). Открытый набор Kaggle фото не содержит.
 # Файлы лежат в images/ с именами dest-<id>-480.webp и dest-<id>-960.webp (подключаются через srcset).
-# Наличие фото определяется по файлам на диске, поэтому список не нужно поддерживать вручную.
-IMAGES_DIR = Path(__file__).resolve().parent.parent / "images"
-PHOTOS = {
-    m.group(1): f"images/dest-{m.group(1)}-960.webp"
-    for p in sorted(IMAGES_DIR.glob("dest-*-960.webp"))
-    if (m := re.match(r"dest-(.+)-960\.webp$", p.name))
+# Идентификаторы направлений, для которых в репозитории лежат фотографии (images/dest-<id>-480/960.webp).
+# Список зашит в скрипт, чтобы запуск в Google Colab, где папки images/ нет, не терял поле photo.
+# Если рядом есть папка images/, найденные в ней файлы тоже учитываются.
+PHOTO_IDS = {
+    "barcelona-spain", "cape-town-south-africa", "crete-greece", "dubai-united-arab-emirates",
+    "florianopolis-brazil", "honolulu-united-states", "rio-de-janeiro-brazil", "san-diego-united-states",
+    "sydney-australia", "tahiti-french-polynesia", "vancouver-canada", "zanzibar-tanzania",
 }
+IMAGES_DIR = Path(__file__).resolve().parent.parent / "images"
+if IMAGES_DIR.is_dir():
+    PHOTO_IDS |= {m.group(1) for p in IMAGES_DIR.glob("dest-*-960.webp")
+                  if (m := re.match(r"dest-(.+)-960\.webp$", p.name))}
+PHOTOS = {i: f"images/dest-{i}-960.webp" for i in sorted(PHOTO_IDS)}
+
+
+# Подписи для краткого описания направления (поле short).
+RATING_RU = {"culture": "культура", "adventure": "приключения", "nature": "природа", "beaches": "пляжи",
+             "nightlife": "ночная жизнь", "cuisine": "кухня", "wellness": "оздоровление",
+             "urban": "городская среда", "seclusion": "уединение"}
+BUDGET_RU = {1: "бюджетный", 2: "средний", 3: "высокий"}
+
+
+def fmt_temp(v):
+    """27.3 -> «27,3», 33.0 -> «33»."""
+    s = f"{v:.1f}"
+    return (s[:-2] if s.endswith(".0") else s).replace(".", ",")
+
+
+def short_ru(d):
+    """Краткое описание на русском по данным направления.
+    Две самые высокие оценки; при равенстве порядок задаёт список RATING_KEYS."""
+    rated = [k for k in RATING_KEYS if d["ratings"].get(k) is not None]
+    top = sorted(rated, key=lambda k: -d["ratings"][k])[:2]
+    strong = f"Сильнее всего здесь выражены {RATING_RU[top[0]]} и {RATING_RU[top[1]]}; " if len(top) == 2 else ""
+    return (f"{d['nameRu']} ({d['countryRu']}) — направление в регионе «{d['regionRu']}». {strong}"
+            f"средняя температура июля — {fmt_temp(d['temps'][6])} °C, января — {fmt_temp(d['temps'][0])} °C. "
+            f"Уровень бюджета: {BUDGET_RU[d['budget']]}.")
 
 
 def log(step, msg):
@@ -54,6 +85,8 @@ def log(step, msg):
 
 
 def slugify(s):
+    """Идентификатор из латиницы: «Florianópolis» -> florianopolis (диакритика убирается, а не режет слово)."""
+    s = "".join(c for c in unicodedata.normalize("NFKD", s) if not unicodedata.combining(c))
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
 
@@ -178,8 +211,10 @@ def main():
                       "lat": round(float(row["latitude"]), 3), "lng": round(float(row["longitude"]), 3),
                       "ratings": ratings, "budget": budget, "daysMin": dmin, "daysMax": dmax, "temps": temps,
                       "flight": flight, "hotelNight": hotel, "activities": act,
-                      "short": str(row.get("short_description") or "")[:200], "photo": PHOTOS.get(did)})
+                      "short": "", "photo": PHOTOS.get(did)})
+        dests[-1]["short"] = short_ru(dests[-1])
     log(3, f"разобраны температуры и оценки, осталось {len(dests)} направлений")
+    log(8, "учебные цены и краткие описания на русском добавлены")
     dests.sort(key=lambda d: -sum(v or 0 for v in d["ratings"].values()))
     dests = dests[:a.limit]
     log(7, f"оставлено {len(dests)} направлений")

@@ -1,1 +1,183 @@
-{"isSample":false,"totals":{"destinations":551,"countries":167,"regions":7,"avgRating":3.24},"byRegion":[{"region":"Europe","regionRu":"Европа","count":174,"countries":43,"avg":{"culture":4.07,"adventure":2.78,"nature":3.52,"beaches":2.08,"nightlife":3.21,"cuisine":3.93,"wellness":3.1,"urban":3.4,"seclusion":2.91}},{"region":"North America","regionRu":"Северная Америка","count":100,"countries":24,"avg":{"culture":3.66,"adventure":3.36,"nature":3.71,"beaches":2.58,"nightlife":3.38,"cuisine":3.85,"wellness":3.24,"urban":3.31,"seclusion":2.76}},{"region":"Asia","regionRu":"Азия","count":99,"countries":31,"avg":{"culture":4.12,"adventure":3.09,"nature":3.59,"beaches":1.88,"nightlife":2.82,"cuisine":3.96,"wellness":3.04,"urban":3.2,"seclusion":3.02}},{"region":"Africa","regionRu":"Африка","count":62,"countries":36,"avg":{"culture":3.68,"adventure":3.16,"nature":3.74,"beaches":2.61,"nightlife":2.6,"cuisine":3.52,"wellness":2.69,"urban":2.79,"seclusion":3.15}},{"region":"South America","regionRu":"Южная Америка","count":55,"countries":13,"avg":{"culture":3.71,"adventure":3.71,"nature":4.04,"beaches":2.27,"nightlife":3.13,"cuisine":3.69,"wellness":2.84,"urban":2.96,"seclusion":3.2}},{"region":"Oceania","regionRu":"Океания","count":50,"countries":15,"avg":{"culture":3.16,"adventure":3.84,"nature":4.56,"beaches":3.9,"nightlife":2.52,"cuisine":3.34,"wellness":3.42,"urban":2.4,"seclusion":3.7}},{"region":"Middle East","regionRu":"Ближний Восток","count":11,"countries":7,"avg":{"culture":3.91,"adventure":3.27,"nature":3.18,"beaches":2.64,"nightlife":2.73,"cuisine":3.73,"wellness":3.27,"urban":3.45,"seclusion":2.82}}],"topByType":{"culture":["vienna-austria","guanajuato-mexico","mumbai-india"],"adventure":["whistler-canada","ladakh-india","livingstone-zambia"],"nature":["la-palma-spain","zermatt-switzerland","calgary-canada"],"beaches":["bora-bora-french-polynesia","punta-del-este-uruguay","seychelles-seychelles"],"nightlife":["bangkok-thailand","mexico-city-mexico","macau-china"],"cuisine":["madrid-spain","granada-spain","kuala-lumpur-malaysia"],"wellness":["tahiti-french-polynesia","bora-bora-french-polynesia","budapest-hungary"],"urban":["frankfurt-germany","rome-italy","berlin-germany"],"seclusion":["san-pedro-de-atacama-chile","wadi-rum-jordan","rarotonga-cook-islands"]},"avgTempBySeason":{"winter":13.4,"spring":17.6,"summer":22.5,"autumn":18.5}}
+{
+ "isSample": false,
+ "totals": {
+  "destinations": 551,
+  "countries": 161,
+  "regions": 7,
+  "avgRating": 3.26
+ },
+ "byRegion": [
+  {
+   "region": "europe",
+   "regionRu": "europe",
+   "count": 175,
+   "countries": 41,
+   "avg": {
+    "culture": 4.09,
+    "adventure": 2.79,
+    "nature": 3.53,
+    "beaches": 2.08,
+    "nightlife": 3.21,
+    "cuisine": 3.93,
+    "wellness": 3.11,
+    "urban": 3.39,
+    "seclusion": 2.91
+   }
+  },
+  {
+   "region": "north_america",
+   "regionRu": "north_america",
+   "count": 104,
+   "countries": 24,
+   "avg": {
+    "culture": 3.71,
+    "adventure": 3.34,
+    "nature": 3.69,
+    "beaches": 2.54,
+    "nightlife": 3.38,
+    "cuisine": 3.88,
+    "wellness": 3.23,
+    "urban": 3.34,
+    "seclusion": 2.74
+   }
+  },
+  {
+   "region": "asia",
+   "regionRu": "asia",
+   "count": 96,
+   "countries": 29,
+   "avg": {
+    "culture": 4.16,
+    "adventure": 3.12,
+    "nature": 3.62,
+    "beaches": 1.91,
+    "nightlife": 2.84,
+    "cuisine": 3.99,
+    "wellness": 3.07,
+    "urban": 3.22,
+    "seclusion": 3.02
+   }
+  },
+  {
+   "region": "africa",
+   "regionRu": "africa",
+   "count": 60,
+   "countries": 35,
+   "avg": {
+    "culture": 3.63,
+    "adventure": 3.22,
+    "nature": 3.8,
+    "beaches": 2.72,
+    "nightlife": 2.65,
+    "cuisine": 3.55,
+    "wellness": 2.73,
+    "urban": 2.82,
+    "seclusion": 3.15
+   }
+  },
+  {
+   "region": "south_america",
+   "regionRu": "south_america",
+   "count": 55,
+   "countries": 13,
+   "avg": {
+    "culture": 3.71,
+    "adventure": 3.71,
+    "nature": 4.04,
+    "beaches": 2.27,
+    "nightlife": 3.13,
+    "cuisine": 3.69,
+    "wellness": 2.84,
+    "urban": 2.96,
+    "seclusion": 3.2
+   }
+  },
+  {
+   "region": "oceania",
+   "regionRu": "oceania",
+   "count": 50,
+   "countries": 14,
+   "avg": {
+    "culture": 3.2,
+    "adventure": 3.88,
+    "nature": 4.6,
+    "beaches": 3.84,
+    "nightlife": 2.52,
+    "cuisine": 3.34,
+    "wellness": 3.44,
+    "urban": 2.4,
+    "seclusion": 3.7
+   }
+  },
+  {
+   "region": "middle_east",
+   "regionRu": "middle_east",
+   "count": 11,
+   "countries": 7,
+   "avg": {
+    "culture": 3.91,
+    "adventure": 3.27,
+    "nature": 3.18,
+    "beaches": 2.64,
+    "nightlife": 2.73,
+    "cuisine": 3.73,
+    "wellness": 3.27,
+    "urban": 3.45,
+    "seclusion": 2.82
+   }
+  }
+ ],
+ "topByType": {
+  "culture": [
+   "barcelona-spain",
+   "seoul-south-korea",
+   "melbourne-australia"
+  ],
+  "adventure": [
+   "queenstown-new-zealand",
+   "denver-united-states",
+   "palau-palau"
+  ],
+  "nature": [
+   "crete-greece",
+   "rio-de-janeiro-brazil",
+   "honolulu-united-states"
+  ],
+  "beaches": [
+   "crete-greece",
+   "rio-de-janeiro-brazil",
+   "san-diego-united-states"
+  ],
+  "nightlife": [
+   "rio-de-janeiro-brazil",
+   "barcelona-spain",
+   "dubai-united-arab-emirates"
+  ],
+  "cuisine": [
+   "crete-greece",
+   "barcelona-spain",
+   "seoul-south-korea"
+  ],
+  "wellness": [
+   "dubai-united-arab-emirates",
+   "tahiti-french-polynesia",
+   "tulum-mexico"
+  ],
+  "urban": [
+   "vancouver-canada",
+   "barcelona-spain",
+   "sydney-australia"
+  ],
+  "seclusion": [
+   "tahiti-french-polynesia",
+   "rarotonga-cook-islands",
+   "savusavu-fiji"
+  ]
+ },
+ "avgTempBySeason": {
+  "winter": 13.3,
+  "spring": 17.5,
+  "summer": 22.4,
+  "autumn": 18.4
+ }
+}
